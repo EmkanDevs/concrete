@@ -247,3 +247,10 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# Item / Item Group customizations
+# --------------------------------
+doctype_js = {"Item": "public/js/item.js"}
+
+doc_events = {"Item": {"before_insert": "concrete.concrete.doc_events.item.set_item_naming"}}
