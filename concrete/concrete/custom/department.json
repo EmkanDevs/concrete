@@ -41,7 +41,7 @@
    "mandatory_depends_on": null,
    "modified": "2026-12-02 10:27:23.178973",
    "modified_by": "Administrator",
-   "module": null,
+   "module": "Concrete",
    "name": "Department-custom_department_code",
    "no_copy": 0,
    "non_negative": 0,
