@@ -148,28 +148,8 @@ required_apps = ["frappe/erpnext"]
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"concrete.tasks.all"
-# 	],
-# 	"daily": [
-# 		"concrete.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"concrete.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"concrete.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"concrete.tasks.monthly"
-# 	],
-# }
-
 # Testing
 # -------
-
-# before_tests = "concrete.install.before_tests"
 
 # Overriding Methods
 # ------------------------------
@@ -251,6 +231,54 @@ required_apps = ["frappe/erpnext"]
 
 # Item / Item Group customizations
 # --------------------------------
-doctype_js = {"Item": "public/js/item.js"}
+doctype_js = {
+	"Item": "public/js/item.js",
+	"Journal Entry": "public/js/journal_entry.js",
+}
 
-doc_events = {"Item": {"before_insert": "concrete.concrete.doc_events.item.set_item_naming"}}
+doc_events = {
+	"Item": {"before_insert": "concrete.concrete.doc_events.item.set_item_naming"},
+	"Journal Entry": {
+		"before_validate": "concrete.concrete.doc_events.journal_entry.before_validate",
+		"validate": [
+			"concrete.concrete.doc_events.project_dimension_validation.validate",
+			"concrete.concrete.doc_events.journal_entry.validate",
+		],
+	},
+	"Payment Entry": {
+		"validate": [
+			"concrete.concrete.doc_events.project_dimension_validation.validate",
+		],
+	},
+	"Purchase Invoice": {
+		"validate": [
+			"concrete.concrete.doc_events.project_dimension_validation.validate",
+		],
+	},
+	"Purchase Receipt": {
+		"validate": [
+			"concrete.concrete.doc_events.project_dimension_validation.validate",
+		],
+	},
+	"Sales Invoice": {
+		"validate": [
+			"concrete.concrete.doc_events.project_dimension_validation.validate",
+		],
+	},
+	"Delivery Note": {
+		"validate": [
+			"concrete.concrete.doc_events.project_dimension_validation.validate",
+		],
+	},
+}
+
+override_whitelisted_methods = {
+	"erpnext.accounts.doctype.journal_entry.journal_entry.get_account_details_and_party_type": "concrete.concrete.override.journal_entry.get_account_details_and_party_type",
+}
+
+
+# Patch ERPNext's party-type validation so accounts flagged "Require Party in Journal Entry"
+# accept their Required Party Type, and blank-Account-Type accounts block a party.
+from concrete.concrete.override.journal_entry import apply_monkey_patches  # noqa: E402
+
+apply_monkey_patches()
