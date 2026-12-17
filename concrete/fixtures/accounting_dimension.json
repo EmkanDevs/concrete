@@ -1,0 +1,67 @@
+[
+ {
+  "custom_accounts": [],
+  "custom_doctype": [],
+  "dimension_defaults": [],
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Accounting Dimension",
+  "document_type": "Location",
+  "fieldname": "region_location",
+  "label": "Region Location",
+  "modified": "2026-12-16 12:57:37.479826",
+  "name": "Region Location"
+ },
+ {
+  "custom_accounts": [],
+  "custom_doctype": [],
+  "dimension_defaults": [],
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Accounting Dimension",
+  "document_type": "Asset",
+  "fieldname": "asset",
+  "label": "Asset",
+  "modified": "2026-12-16 12:57:47.526236",
+  "name": "Asset"
+ },
+ {
+  "custom_accounts": [],
+  "custom_doctype": [],
+  "dimension_defaults": [],
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Accounting Dimension",
+  "document_type": "Task",
+  "fieldname": "task",
+  "label": "Task",
+  "modified": "2026-12-16 12:57:56.975758",
+  "name": "Task"
+ },
+ {
+  "custom_accounts": [],
+  "custom_doctype": [],
+  "dimension_defaults": [],
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Accounting Dimension",
+  "document_type": "Employee",
+  "fieldname": "employee",
+  "label": "Employee",
+  "modified": "2026-12-16 12:58:06.902168",
+  "name": "Employee"
+ },
+ {
+  "custom_accounts": [],
+  "custom_doctype": [],
+  "dimension_defaults": [],
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Accounting Dimension",
+  "document_type": "Department",
+  "fieldname": "department",
+  "label": "Department",
+  "modified": "2026-12-16 12:58:17.022815",
+  "name": "Department"
+ }
+]
