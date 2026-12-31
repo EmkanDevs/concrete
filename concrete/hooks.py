@@ -233,8 +233,7 @@ required_apps = ["frappe/erpnext"]
 # --------------------------------
 doctype_js = {
 	"Item": "public/js/item.js",
-	# Journal Entry form script comes from mkan_customization (same logic); loading both
-	# redeclares PARTY_REQUIRED_METHOD and breaks the form.
+	"Journal Entry": "public/js/journal_entry.js",
 }
 
 doc_events = {
